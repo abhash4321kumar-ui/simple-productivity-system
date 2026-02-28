@@ -1,0 +1,58 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="bg2" cx="50%" cy="55%" r="70%">
+                                    <stop offset="0%" stop-color="#6b5e2a" />
+                                    <stop offset="100%" stop-color="#3a3318" />
+                                </radialGradient>
+                                <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#e8c060" stop-opacity="0.2" />
+                                    <stop offset="100%" stop-color="#e8c060" stop-opacity="0" />
+                                </radialGradient>
+                                <filter id="f2">
+                                    <feGaussianBlur stdDeviation="7" />
+                                </filter>
+                            </defs>
+                            <rect width="200" height="200" fill="url(#bg2)" />
+                            <ellipse cx="100" cy="120" rx="70" ry="45" fill="url(#glow2)" filter="url(#f2)" />
+                            <rect x="44" y="44" width="112" height="116" rx="10" fill="#4a4120" stroke="#c8a84b"
+                                stroke-width="1.5" opacity="0.95" />
+                            <rect x="44" y="44" width="112" height="28" rx="10" fill="#5a4e22" />
+                            <rect x="44" y="58" width="112" height="14" fill="#5a4e22" />
+                            <rect x="66" y="52" width="68" height="6" rx="3" fill="#c8a84b" opacity="0.5" />
+                            <rect x="70" y="36" width="8" height="16" rx="4" fill="#c8a84b" opacity="0.8" />
+                            <rect x="122" y="36" width="8" height="16" rx="4" fill="#c8a84b" opacity="0.8" />
+                            <rect x="52" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="68" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="84" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="100" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="116" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="132" y="78" width="12" height="4" rx="2" fill="#8a7a40" opacity="0.7" />
+                            <rect x="52" y="87" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="68" y="87" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="84" y="87" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="100" y="87" width="12" height="10" rx="3" fill="#c8a84b" opacity="0.65" />
+                            <rect x="116" y="87" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="132" y="87" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="52" y="101" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="68" y="101" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="84" y="101" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="100" y="101" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="116" y="101" width="12" height="10" rx="3" fill="#a8c870" opacity="0.4" />
+                            <rect x="132" y="101" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="52" y="115" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="68" y="115" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="84" y="115" width="12" height="10" rx="3" fill="#e8c060" opacity="0.3" />
+                            <rect x="100" y="115" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="116" y="115" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="132" y="115" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="52" y="129" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="68" y="129" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="84" y="129" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="100" y="129" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="116" y="129" width="12" height="10" rx="3" fill="#3a3115" opacity="0.9" />
+                            <rect x="132" y="129" width="12" height="10" rx="3" fill="#c8a84b" opacity="0.3" />
+                            <rect x="52" y="145" width="96" height="8" rx="4" fill="#c8a84b" opacity="0.12"
+                                stroke="#c8a84b" stroke-width="0.8" />
+                            <rect x="56" y="147" width="44" height="4" rx="2" fill="#c8a84b" opacity="0.5" />
+                            <circle cx="32" cy="72" r="1.5" fill="#c8a84b" opacity="0.5" />
+                        </svg>

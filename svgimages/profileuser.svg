@@ -1,0 +1,83 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="60%" r="70%">
+      <stop offset="0%" stop-color="#6b5e2a"/>
+      <stop offset="100%" stop-color="#3a3318"/>
+    </radialGradient>
+    <radialGradient id="glow5" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#c8a84b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c8a84b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="avatarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8c060" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#e8c060" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f5"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="fs"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="avatarClip">
+      <circle cx="100" cy="72" r="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="200" fill="url(#bg5)"/>
+  <!-- Glow behind avatar -->
+  <ellipse cx="100" cy="72" rx="50" ry="50" fill="url(#avatarGlow)" filter="url(#f5)"/>
+
+  <!-- Card body -->
+  <rect x="28" y="30" width="144" height="142" rx="14" fill="#4a4120" stroke="#c8a84b" stroke-width="1.2" opacity="0.95"/>
+
+  <!-- Top accent bar -->
+  <rect x="28" y="30" width="144" height="36" rx="14" fill="#5a4e22"/>
+  <rect x="28" y="52" width="144" height="14" fill="#5a4e22"/>
+
+  <!-- Avatar circle background -->
+  <circle cx="100" cy="72" r="30" fill="#3a3115" stroke="#c8a84b" stroke-width="1.5"/>
+  <!-- Avatar glow -->
+  <circle cx="100" cy="72" r="26" fill="#4a4120" opacity="0.9"/>
+
+  <!-- Person icon inside avatar -->
+  <!-- Head -->
+  <circle cx="100" cy="65" r="10" fill="#c8a84b" opacity="0.85"/>
+  <!-- Body / shoulders -->
+  <path d="M78 92 Q78 80 100 80 Q122 80 122 92" fill="#c8a84b" opacity="0.85"/>
+
+  <!-- Avatar ring highlight -->
+  <circle cx="100" cy="72" r="30" fill="none" stroke="#e8c060" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Name bar -->
+  <rect x="52" y="108" width="96" height="8" rx="4" fill="#c8a84b" opacity="0.5"/>
+
+  <!-- Subtitle bar -->
+  <rect x="66" y="121" width="68" height="5" rx="2.5" fill="#7a7040" opacity="0.7"/>
+
+  <!-- Divider -->
+  <line x1="42" y1="134" x2="158" y2="134" stroke="#c8a84b" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- Stats row -->
+  <!-- Stat 1 -->
+  <rect x="38" y="141" width="32" height="5" rx="2.5" fill="#c8a84b" opacity="0.55"/>
+  <rect x="38" y="149" width="24" height="4" rx="2" fill="#7a7040" opacity="0.6"/>
+
+  <!-- Stat 2 (center) -->
+  <rect x="84" y="141" width="32" height="5" rx="2.5" fill="#e8c060" opacity="0.45"/>
+  <rect x="87" y="149" width="26" height="4" rx="2" fill="#7a7040" opacity="0.6"/>
+
+  <!-- Stat 3 -->
+  <rect x="130" y="141" width="32" height="5" rx="2.5" fill="#a8c870" opacity="0.45"/>
+  <rect x="133" y="149" width="22" height="4" rx="2" fill="#7a7040" opacity="0.6"/>
+
+  <!-- Stat dividers -->
+  <line x1="80" y1="139" x2="80" y2="155" stroke="#c8a84b" stroke-width="0.6" opacity="0.2"/>
+  <line x1="126" y1="139" x2="126" y2="155" stroke="#c8a84b" stroke-width="0.6" opacity="0.2"/>
+
+  <!-- Bottom button -->
+  <rect x="48" y="160" width="104" height="6" rx="3" fill="#c8a84b" opacity="0.18" stroke="#c8a84b" stroke-width="0.8"/>
+  <rect x="72" y="161.5" width="56" height="3" rx="1.5" fill="#c8a84b" opacity="0.5"/>
+
+  <!-- Corner dots -->
+  <circle cx="36" cy="38" r="1.5" fill="#c8a84b" opacity="0.5"/>
+  <circle cx="164" cy="38" r="1.5" fill="#e8c060" opacity="0.5"/>
+  <circle cx="170" cy="168" r="1.2" fill="#a8c870" opacity="0.4"/>
+  <circle cx="30" cy="168" r="1.2" fill="#c8a84b" opacity="0.4"/>
+</svg>

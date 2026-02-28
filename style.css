@@ -1,0 +1,1429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: rgb(66 59 32);
+    color: white;
+}
+
+.parent-head {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-header {
+    width: 85%;
+    height: 150px;
+    background-color: rgb(85, 76, 41);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.main-header h1 {
+    font-size: 50px;
+    text-transform: capitalize;
+    font-weight: 300;
+}
+
+.parent-whether-date-time {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whether-date-time {
+    width: 85%;
+    height: 300px;
+    background-color: rgb(85, 76, 41);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+.date-time {
+    width: 50%;
+    height: 100%;
+    padding: 50px 20px;
+}
+
+.date-display {
+    font-size: 35px;
+}
+
+.time-display {
+    font-size: 50px;
+    padding: 5px 0;
+}
+
+.ampm {
+    padding-left: 10px;
+}
+
+.divider-line {
+    width: 90%;
+    height: 3px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%,
+     rgba(255, 255, 255, 0) 100%);
+    margin: 20px 0;
+}
+
+.cityname {
+    font-size: 35px;
+    text-transform: capitalize;
+}
+
+
+
+.whether {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+.celsius{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.celsius-value{
+    font-size: 60px;
+    text-transform: uppercase;
+}
+
+.sky-value{
+    font-size: 25px;
+    margin-top: -5px;
+}
+
+.humidity-ratio{
+    font-size: 35px;
+}
+
+.wind-speed{
+    font-size: 35px;
+} */
+
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: rgb(66, 59, 32);
+    color: white;
+    font-family: 'DM Mono', monospace;
+}
+
+/* ── Header ── */
+.parent-head {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-header {
+    width: 85%;
+    height: 150px;
+    background-color: rgb(85, 76, 41);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle grain texture on header */
+.main-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    background-size: 180px;
+    pointer-events: none;
+    border-radius: 20px;
+}
+
+.main-header h1 {
+    font-size: 50px;
+    text-transform: capitalize;
+    font-weight: 300;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 2px;
+}
+
+/* ── Weather + DateTime card ── */
+.parent-whether-date-time {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whether-date-time {
+    width: 85%;
+    height: 350px;
+    background-color: rgb(85, 76, 41);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+}
+
+/* left accent line */
+.whether-date-time::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10%;
+    height: 80%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent,
+            rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 2px;
+}
+
+/* ── Left: Date & Time ── */
+.date-time {
+    width: 50%;
+    height: 100%;
+    padding: 44px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.date-display {
+    font-size: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.time-display {
+    font-size: 44px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+}
+
+.ampm {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.55);
+    padding-left: 6px;
+    font-weight: 300;
+}
+
+.divider-line {
+    width: 90%;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.5) 0%,
+            rgba(255, 255, 255, 0) 100%);
+    margin: 18px 0 14px;
+}
+
+.cityname {
+    font-size: 22px;
+    text-transform: capitalize;
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 1px;
+}
+
+/* ── Input Box ── */
+.search-input-wrapper {
+    margin-top: 18px;
+    position: relative;
+    width: 88%;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 10px 16px 10px 38px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-family: 'DM Mono', monospace;
+    outline: none;
+    transition: border 0.25s, background 0.25s;
+}
+
+.search-input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.search-input-wrapper input:focus {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.search-input-wrapper .input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+/* ── Right: Weather ── */
+.whether {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px 36px 10px 20px;
+    gap: 4px;
+}
+
+.celsius {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 10px 0 16px;
+}
+
+.celsius-value {
+    font-size: 58px;
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.sky-value {
+    font-size: 15px;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 1px;
+    text-transform: lowercase;
+}
+
+.humidity-ratio {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.5px;
+}
+
+.wind-speed {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.5px;
+}
+
+.showing-cards-parent-element {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.cards-row {
+    display: flex;
+    gap: 22px;
+    padding: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.container {
+    background-color: rgb(85, 76, 41);
+    width: 200px;
+    height: 250px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(.34, 1.56, .64, 1),
+        box-shadow 0.28s ease;
+    border: 1px solid rgba(200, 170, 80, 0.15);
+}
+
+.container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55),
+     0 0 28px rgba(200, 170, 80, 0.18);
+    border-color: rgba(200, 170, 80, 0.35);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+}
+
+.card-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    border: 1px solid rgba(200, 170, 80, 0.18);
+}
+
+.card-img svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card-label {
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.8px;
+    text-align: center;
+    position: relative;
+    padding: 4px 0;
+}
+
+.card-label::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1.2px;
+    background: linear-gradient(to right, transparent,
+            rgba(200, 170, 80, 0.7), transparent);
+    border-radius: 2px;
+    transition: width 0.28s ease;
+}
+
+.container:hover .card-label::after {
+    width: 100%;
+}
+
+/* ─── TO-DO ─────────────────────────────────────────────────────── */
+
+.to-do-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    gap: 16px;
+}
+
+.main-element-heading {
+    background: linear-gradient(135deg, rgb(95, 85, 48), rgb(75, 67, 35));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45),
+     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    width: 90%;
+    margin: 0;
+    border-radius: 12px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-element-heading h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+}
+
+.to-do-task-adding {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgb(95, 85, 48), rgb(75, 67, 35));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    width: 90%;
+    height: 80px;
+    border-radius: 12px;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.selectinput {
+    width: 65%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.selectinput input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    font-family: 'DM Mono', monospace;
+    outline: none;
+    transition: border 0.25s, background 0.25s, box-shadow 0.25s;
+    text-transform: capitalize;
+}
+
+.selectinput input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.selectinput input:focus {
+    border-color: rgba(255, 210, 80, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(255, 210, 80, 0.07);
+}
+
+.marking-important {
+    width: 35%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.marking-important #marking-checkbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    accent-color: rgb(255, 210, 80);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.marking-important h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+}
+
+.marking-important button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: rgba(255, 210, 80, 0.85);
+    color: rgb(50, 43, 20);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+}
+
+.marking-important button:hover {
+    background: rgb(255, 210, 80);
+    transform: scale(1.05);
+}
+
+.to-do-body {
+    width: 90%;
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45),
+     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    height: 65vh;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 210, 80, 0.25) transparent;
+}
+
+.to-do-content {
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.to-do-content:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.to-do-left {
+    width: 85%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+}
+
+.to-do-left h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.4;
+}
+
+/* Edit input inside to-do item */
+.to-do-left .edit-input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 210, 80, 0.4);
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    outline: none;
+    width: 80%;
+    text-transform: capitalize;
+}
+
+.to-do-left h5 {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    background: rgba(239, 68, 68, 0.85);
+    color: white;
+    padding: 4px 9px;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.to-do-right {
+    width: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding-right: 12px;
+}
+
+.to-do-right button {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.to-do-right button#rewrite-to-do,
+.to-do-right button[id^="rewrite-to-do"] {
+    background: rgba(255, 210, 80, 0.15);
+    color: rgb(255, 210, 80);
+}
+
+.to-do-right button#rewrite-to-do:hover,
+.to-do-right button[id^="rewrite-to-do"]:hover {
+    background: rgba(255, 210, 80, 0.3);
+    transform: scale(1.08);
+}
+
+.to-do-right button#rewrite-save,
+.to-do-right button[id^="rewrite-save"] {
+    background: rgba(74, 222, 128, 0.15);
+    color: rgb(74, 222, 128);
+}
+
+.to-do-right button#rewrite-save:hover,
+.to-do-right button[id^="rewrite-save"]:hover {
+    background: rgba(74, 222, 128, 0.3);
+    transform: scale(1.08);
+}
+
+.to-do-right button i {
+    font-size: 14px;
+}
+
+.close {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    top: 5%;
+    right: 1%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.close i {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* ─── DAILY PLANNER ─────────────────────────────────────────────── */
+
+.daily-planner-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    gap: 16px;
+}
+
+.daily-planner-items {
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45),
+     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    width: 90%;
+    padding: 20px;
+    height: 75vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 210, 80, 0.25) transparent;
+    gap: 12px;
+}
+
+.daily-planner-items .item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    width: 30%;
+    height: 100px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 0;
+    transition: background 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.daily-planner-items .item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.item h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 210, 80, 0.7);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.item input {
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: transparent;
+    text-transform: capitalize;
+    width: 100%;
+}
+
+.item input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+}
+
+.item input:focus {
+    outline: none;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.button-1 {
+    top: 9%;
+}
+
+/* ─── MOTIVATION ────────────────────────────────────────────────── */
+
+.motivation-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    gap: 16px;
+}
+
+.motivation-card {
+    background: linear-gradient(160deg, rgb(95, 85, 48), rgb(68, 61, 30));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45),
+     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    width: 90%;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 60px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    gap: 28px;
+}
+
+/* Decorative quote mark */
+.motivation-card::before {
+    content: '\201C';
+    font-family: Georgia, serif;
+    font-size: 200px;
+    color: rgba(255, 210, 80, 0.07);
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.motivation-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.6;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.motivation-text::first-letter {
+    text-transform: capitalize;
+}
+
+.author-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: rgba(255, 210, 80, 0.75);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Thin gold accent line */
+.motivation-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 210, 80, 0.4), transparent);
+}
+
+.button-2 {
+    top: 11%;
+}
+
+.pomodoro-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+}
+
+.main-pomodoro {
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45),
+     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    width: 90%;
+    height: 70vh;
+    border-radius: 10px;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pomodoro-heading {
+    width: 100%;
+    height: 100px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pomodoro-heading h2 {
+    font-size: 25px;
+    text-transform: capitalize;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+.pomodoro-timer {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pomodoro-timer h2 {
+    font-size: 100px;
+}
+
+.pomodoro-buttons {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.pomodoro-buttons button {
+    padding: 10px 15px;
+    font-size: 20px;
+    text-transform: capitalize;
+    border: none;
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 0.1px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.button-3 {
+    top: 8%;
+}
+
+.generate-usercards-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── Search + Add bar ── */
+.search-add-theme {
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 0.1px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    width: 90%;
+    height: 115px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    gap: 30px;
+}
+
+/* Input */
+.input-parent {
+    width: 70%;
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0 18px;
+    gap: 10px;
+    transition: border-color 0.2s;
+}
+
+.input-parent:focus-within {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.input-parent svg {
+    flex-shrink: 0;
+    opacity: 0.3;
+}
+
+.input-parent input {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+}
+
+.input-parent input::placeholder {
+    color: rgba(255, 255, 255, 0.22);
+    font-style: italic;
+}
+
+/* Add user button */
+.add-user-parent {
+    width: 30%;
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-user-parent button {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.add-user-parent button:hover {
+    background: rgba(0, 0, 0, 0.45);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Cards container ── */
+.main-usercards {
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 0.1px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    width: 90%;
+    min-height: 75vh;
+    border-radius: 10px;
+    overflow-y: auto;
+    padding: 28px;
+    scrollbar-width: none;
+}
+
+.main-usercards::-webkit-scrollbar {
+    width: 5px;
+}
+
+.main-usercards::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.main-usercards::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+}
+
+/* grid */
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* ── Single Card ── */
+.user-card {
+    width: 300px;
+    height: 450px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Avatar area */
+.card-avatar {
+    height: 140px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    letter-spacing: 0.02em;
+    overflow: hidden;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.role-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Card body */
+.card-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+}
+
+.card-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.01em;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.38);
+    line-height: 1.55;
+    font-weight: 300;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.skills-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.28);
+}
+
+.skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.skill-tag {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+}
+
+.card-btn {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+
+.card-btn:hover {
+    background: rgba(0, 0, 0, 0.38);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Making Cards Form ── */
+.making-cards-form {
+    height: 550px;
+    width: 400px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, rgb(78, 70, 35), rgb(60, 54, 26));
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px 16px;
+    gap: 0;
+    position: relative;
+}
+
+.form-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    gap: 8px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.form-field label {
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.3);
+    padding: 2px;
+}
+
+#desc {
+    margin-top: 10px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    padding: 10px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.18);
+}
+
+.form-field textarea {
+    resize: none;
+    height: 52px;
+    line-height: 1.4;
+}
+
+.form-field select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.form-field select option {
+    background: rgb(60, 54, 26);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.skills-section-label {
+    margin-top: 10px;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.3);
+    padding: 2px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.skills-grid input {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    padding: 10px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+
+.skills-grid input:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.skills-grid input::placeholder {
+    color: rgba(255, 255, 255, 0.18);
+}
+
+.form-submit {
+    width: 100%;
+    padding: 11px 0;
+    margin-top: 12px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.form-submit:hover {
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+#position-button {
+    position: absolute;
+    top: 2%;
+    right: 5%;
+    border: none;
+    font-size: 20px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, rgb(88, 79, 43), rgb(70, 63, 33));
+    box-shadow: 0 0.1px 2px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: white;
+    cursor: pointer;
+}
+
+
+.comman {
+    display: none;
+}

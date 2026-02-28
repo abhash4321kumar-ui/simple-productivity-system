@@ -1,0 +1,46 @@
+ <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="bg3" cx="50%" cy="50%" r="70%">
+                                    <stop offset="0%" stop-color="#6b5e2a" />
+                                    <stop offset="100%" stop-color="#3a3318" />
+                                </radialGradient>
+                                <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#e8c060" stop-opacity="0.3" />
+                                    <stop offset="100%" stop-color="#e8c060" stop-opacity="0" />
+                                </radialGradient>
+                                <filter id="f3">
+                                    <feGaussianBlur stdDeviation="9" />
+                                </filter>
+                                <filter id="f3s">
+                                    <feGaussianBlur stdDeviation="4" />
+                                </filter>
+                            </defs>
+                            <rect width="200" height="200" fill="url(#bg3)" />
+                            <ellipse cx="100" cy="105" rx="75" ry="65" fill="url(#glow3)" filter="url(#f3)" />
+                            <path
+                                d="M100 42 C76 42 58 60 58 82 C58 100 69 113 78 122 L78 134 L122 134 L122 122 C131 113 142 100 142 82 C142 60 124 42 100 42Z"
+                                fill="#4a4120" stroke="#c8a84b" stroke-width="1.5" opacity="0.95" />
+                            <path
+                                d="M100 52 C81 52 68 66 68 82 C68 97 77 108 85 116 L85 128 L115 128 L115 116 C123 108 132 97 132 82 C132 66 119 52 100 52Z"
+                                fill="#e8c060" opacity="0.1" />
+                            <path d="M88 86 Q100 72 112 86" stroke="#e8c060" stroke-width="2" fill="none" opacity="0.85"
+                                stroke-linecap="round" />
+                            <line x1="86" y1="90" x2="114" y2="90" stroke="#c8a84b" stroke-width="1.2" opacity="0.5" />
+                            <circle cx="100" cy="82" r="12" fill="#e8c060" opacity="0.08" filter="url(#f3s)" />
+                            <circle cx="100" cy="82" r="4" fill="#e8c060" opacity="0.55" />
+                            <rect x="80" y="134" width="40" height="8" rx="4" fill="#3a3115" stroke="#c8a84b"
+                                stroke-width="1" opacity="0.9" />
+                            <rect x="83" y="144" width="34" height="8" rx="4" fill="#3a3115" stroke="#c8a84b"
+                                stroke-width="1" opacity="0.9" />
+                            <rect x="87" y="154" width="26" height="6" rx="3" fill="#c8a84b" opacity="0.45" />
+                            <circle cx="56" cy="64" r="2.5" fill="#e8c060" opacity="0.9" />
+                            <line x1="56" y1="57" x2="56" y2="61" stroke="#e8c060" stroke-width="1.2" opacity="0.8" />
+                            <line x1="56" y1="67" x2="56" y2="71" stroke="#e8c060" stroke-width="1.2" opacity="0.8" />
+                            <line x1="49" y1="64" x2="53" y2="64" stroke="#e8c060" stroke-width="1.2" opacity="0.8" />
+                            <line x1="59" y1="64" x2="63" y2="64" stroke="#e8c060" stroke-width="1.2" opacity="0.8" />
+                            <circle cx="144" cy="72" r="2" fill="#a8c870" opacity="0.8" />
+                            <line x1="144" y1="66" x2="144" y2="69" stroke="#a8c870" stroke-width="1" opacity="0.7" />
+                            <line x1="144" y1="75" x2="144" y2="78" stroke="#a8c870" stroke-width="1" opacity="0.7" />
+                            <line x1="138" y1="72" x2="141" y2="72" stroke="#a8c870" stroke-width="1" opacity="0.7" />
+                            <line x1="147" y1="72" x2="150" y2="72" stroke="#a8c870" stroke-width="1" opacity="0.7" />
+                        </svg>

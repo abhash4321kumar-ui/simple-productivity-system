@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- solving some javascript based questions today -->
+
+  <!-- questions -->
+
+  <div class="parent-head ">
+    <div class="main-header">
+      <h1>Productivity Dashboard</h1>
+    </div>
+  </div>
+
+  <div class="parent-whether-date-time ">
+    <div class="whether-date-time">
+
+      <div class="date-time">
+        <div class="date-display" id="date">-- --- ----</div>
+        <div class="time-display">
+          <span class="day-display" id="day">-------</span>
+          <span id="hours">--</span>:<span id="minutes">--</span>:<span id="seconds">--</span><span class="ampm"
+            id="ampm"> --</span>
+        </div>
+        <div class="divider-line"></div>
+        <div class="cityname">new delhi</div>
+
+        <!-- Input Box -->
+        <div class="search-input-wrapper">
+          <span class="input-icon">⌕</span>
+          <input id="searchinput" type="text" placeholder="search whether..." />
+        </div>
+      </div>
+
+      <div class="whether">
+        <div class="celsius">
+          <div class="celsius-value"><span id="celsius-val">25</span>°c</div>
+          <div class="sky-value">clear sky</div>
+        </div>
+        <div class="humidity-ratio">humidity: <span id="humidity-value">22%</span></div>
+        <div class="wind-speed">wind speed: <span id="wind-value">2km/h</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="showing-cards-parent-element ">
+
+    <div class="cards-row">
+
+    </div>
+
+
+  </div>
+
+  <div class="hidden-pages-parent-element">
+
+    <div id="main-element-0" class="to-do-container comman">
+
+      <div class="main-element-heading ">
+        <h2>to-do list</h2>
+      </div>
+
+      <div class="to-do-task-adding">
+        <div class="selectinput">
+          <input id="to-do-input" type="text" placeholder="enter something!">
+        </div>
+        <div class="marking-important">
+          <input id="marking-checkbox" type="checkbox">
+          <h3>mark as important</h3>
+          <button id="adding-list-button">+</button>
+        </div>
+      </div>
+
+      <div class="to-do-body">
+      </div>
+
+      <button id="close-button-0" class="close button-0"><i class="ri-close-large-fill"></i></button>
+
+    </div>
+
+    <div id="main-element-1" class="daily-planner-container comman">
+
+      <div class="main-element-heading">
+        <h2>plan your day to be more productive</h2>
+      </div>
+
+      <div class="daily-planner-items">
+
+      </div>
+
+      <button id="close-button-1" class="close button-1"><i class="ri-close-large-fill"></i></button>
+
+
+    </div>
+
+    <div id="main-element-2" class="motivation-container comman">
+      <div class="main-element-heading">
+        <h2>motivation</h2>
+      </div>
+
+      <div class="motivation-card">
+        <div class="motivation-text">
+          "<span></span>"
+        </div>
+        <div class="author-name">
+          -napz cherub pellazo
+        </div>
+      </div>
+
+      <button id="close-button-2" class="close button-2"><i class="ri-close-large-fill"></i></button>
+
+    </div>
+
+    <div id="main-element-3" class="pomodoro-container comman">
+      <div class="main-element-heading">
+        <h2>pomodoro</h2>
+      </div>
+
+      <div class="main-pomodoro">
+        <div class="pomodoro-heading">
+          <h2 id="session">work session</h2>
+        </div>
+        <div class="pomodoro-timer">
+          <h2 id="timer">25:00</h2>
+        </div>
+        <div class="pomodoro-buttons">
+          <button id="start">start</button>
+          <button id="pause">pause</button>
+          <button id="reset">reset</button>
+        </div>
+      </div>
+
+
+      <button id="close-button-3" class="close button-3"><i class="ri-close-large-fill"></i></button>
+
+    </div>
+
+    <div id="main-element-4" class="generate-usercards-container comman">
+
+      <div class="search-add-theme">
+        <div class="input-parent">
+          <!-- search icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="search-users-input" type="text" placeholder="Search user...">
+        </div>
+        <div class="add-user-parent">
+          <button id="open-form">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add User
+          </button>
+        </div>
+      </div>
+
+      <div class="main-usercards">
+        <div class="cards-grid">
+
+
+
+        </div>
+      </div>
+
+
+      <div class="making-cards-form comman">
+        <div class="form-title">Add New User</div>
+
+        <form id="usercards-generate-form">
+          <div class="form-fields">
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Image URL</label>
+                <input id="profile-user-image" type="text" placeholder="https://...">
+              </div>
+              <div class="form-field">
+                <label>Username</label>
+                <input id="profile-username" type="text" placeholder="@username">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>User Role</label>
+              <input id="profile-userrole" type="text" placeholder="enter your role">
+            </div>
+
+            <div class="skills-section-label">Skills</div>
+            <div class="skills-grid">
+              <input id="profile-skill-one" type="text" placeholder="Skill 1">
+              <input id="profile-skill-two" type="text" placeholder="Skill 2">
+              <input id="profile-skill-three" type="text" placeholder="Skill 3">
+              <input id="profile-skill-four" type="text" placeholder="Skill 4">
+              <input id="profile-skill-five" type="text" placeholder="Skill 5">
+              <input id="profile-skill-six" type="text" placeholder="Skill 6">
+              <input id="profile-skill-seven" type="text" placeholder="Skill 7">
+              <input id="profile-skill-eight" type="text" placeholder="Skill 8">
+            </div>
+
+
+            <div class="form-field">
+              <label id="desc">Description</label>
+              <textarea id="profile-userdesc" placeholder="Short bio..."></textarea>
+            </div>
+
+          </div>
+          <button class="form-submit">Submit</button>
+        </form>
+
+        <button id="position-button"><i class="ri-close-line"></i></button>
+      </div>
+
+      <button id="close-button-3" class="close button-3"><i class="ri-close-large-fill"></i></button>
+    </div>
+
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
